@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Personalised daily routine and indoor air tips for winter smog, based on live air quality.">
+  <title>Urban Air Quality Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <h1>Urban Air Quality Assistant</h1>
+    <p>Smart daily routines for your family during winter smog, based on live air quality.</p>
+  </header>
+
+  <main id="main">
+    <form id="assist-form" novalidate>
+      <section class="card" aria-labelledby="where-heading">
+        <h2 id="where-heading">1. Where are you?</h2>
+
+        <div class="field">
+          <label for="city">City name</label>
+          <input id="city" name="city" type="text" maxlength="80" autocomplete="off" placeholder="For example: Delhi">
+        </div>
+
+        <p class="or">or</p>
+
+        <button type="button" id="locate-btn" class="secondary">Use my location</button>
+        <p id="locate-status" class="hint" role="status"></p>
+      </section>
+
+      <fieldset class="card">
+        <legend>2. Who is at home?</legend>
+        <div class="check">
+          <input id="hasChild" type="checkbox">
+          <label for="hasChild">Child under 12</label>
+        </div>
+        <div class="check">
+          <input id="hasElderly" type="checkbox">
+          <label for="hasElderly">Elderly person (65+)</label>
+        </div>
+        <div class="check">
+          <input id="hasRespiratory" type="checkbox">
+          <label for="hasRespiratory">Someone with asthma or a breathing problem</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend>3. Your routine</legend>
+        <div class="check">
+          <input id="hasPurifier" type="checkbox">
+          <label for="hasPurifier">I have an air purifier</label>
+        </div>
+        <div class="check">
+          <input id="exercisesOutdoors" type="checkbox">
+          <label for="exercisesOutdoors">I exercise or walk outdoors</label>
+        </div>
+        <div class="field">
+          <label for="commute">Main way of travelling</label>
+          <select id="commute" name="commute" required>
+            <option value="walk">Walk</option>
+            <option value="bike">Bicycle</option>
+            <option value="public">Public transport</option>
+            <option value="car">Car</option>
+            <option value="two_wheeler">Two-wheeler</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <button type="submit" id="submit-btn" class="primary">Get my air plan</button>
+    </form>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <section id="results" class="results" tabindex="-1" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Air data: Open-Meteo. This tool gives general guidance only and is not medical advice. If you have breathing trouble, follow your doctor's plan.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
