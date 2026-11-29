@@ -8,7 +8,7 @@
  */
 
 const API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
-const DEFAULT_MODEL = 'gemini-2.5-flash';
+const DEFAULT_MODEL = 'gemini-flash-lite-latest';
 const TIMEOUT_MS = 15000;
 const MAX_TEXT = 400;
 const MAX_STEPS = 6;
