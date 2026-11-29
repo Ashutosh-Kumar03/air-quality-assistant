@@ -36,6 +36,7 @@ function badRequest(message) {
 function createApp({ aqiService = createAqiService(), aiService = createAiService() } = {}) {
   const app = express();
   app.disable('x-powered-by');
+  app.set('trust proxy', 1); // hosting platforms put one proxy in front of the app
   app.use(securityHeaders);
   app.use(express.json({ limit: '10kb' }));
 
